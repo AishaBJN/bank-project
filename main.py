@@ -2,7 +2,8 @@ import csv
 import os
 
 class BankAcount():
-    def __init__(self,balance_checking = 0.0 , balance_saving = 0.0):
+ def __init__(self, balance_checking = 0.0 , balance_saving = 0.0):
+     
      self.balance_checking = balance_checking
      self.balance_saving = balance_saving
        
@@ -11,7 +12,7 @@ class BankAcount():
                 writer = csv.writer(file)
                 writer.writerow(["account_id","first_name","last_name","password","balance_checking","balance_saving"])
    
-    def generate_account_id(self):
+ def generate_account_id(self):
         try: 
             with open("bank_data.csv", "r")as file:
                 reader = csv.reader(file)
@@ -22,8 +23,8 @@ class BankAcount():
                 else:
                     return "10001"
         except FileNotFoundError:
-            return "error"
-    def add_new_customer(self):
+            return "error file not found"
+ def add_new_customer(self):
       account_id = self.generate_account_id()
       first_name = input("Enter first name: ")
       last_name = input("Enter last name: ")
@@ -35,6 +36,24 @@ class BankAcount():
             writer = csv.writer(file)
             writer.writerow([account_id, first_name, last_name, password,balance_checking,balance_saving])
 
+ def log_in(self):
+        account_id = input("please enter your id: ").strip()
+        password = input("please enter your password: ").strip()
+
+        try: 
+          with open("bank_data.csv", "r") as file:
+            reader = csv.reader(file)
+            for row in reader:
+                if row and row[0] == account_id and row[3] == password:
+                     print(f"welcome {row[1]} ")
+                     return True
+            print("invalid id or password")
+        except FileNotFoundError:
+          print("No customer records found. Please register first")
+          return False  
+
+
 if __name__ == "__main__":
      bank = BankAcount()
-     bank.add_new_customer()
+     #bank.add_new_customer()
+     bank.log_in()
