@@ -1,13 +1,40 @@
-import csv  
-     
-with open('bank_data.csv', mode ='w+')as file:       
-   csvFile = csv.writer(file)   
-   csvFile.writerow([
-      "first_name",
-      "last_name",
-      "password",
-      " balance_chiking",
-      "balance_saving"
-  ]) 
+import csv
+import os
 
+class BankAcount():
+    def __init__(self,balance_checking = 0.0 , balance_saving = 0.0):
+     self.balance_checking = balance_checking
+     self.balance_saving = balance_saving
+       
+     if not os.path.exists("bank_data.csv") or os.stat("bank_data.csv").st_size == 0:
+            with open("bank_data.csv", "w", newline="")as file:
+                writer = csv.writer(file)
+                writer.writerow(["account_id","first_name","last_name","password","balance_checking","balance_saving"])
+   
+    def generate_account_id(self):
+        try: 
+            with open("bank_data.csv", "r")as file:
+                reader = csv.reader(file)
+                data = [row for row in reader if row and row[0].isdigit()]
+                if len(data) > 1:
+                    last_id = int(data[-1][0]) 
+                    return str(last_id + 1)
+                else:
+                    return "10001"
+        except FileNotFoundError:
+            return "error"
+    def add_new_customer(self):
+      account_id = self.generate_account_id()
+      first_name = input("Enter first name: ")
+      last_name = input("Enter last name: ")
+      password = input("Enter password: ") 
+      balance_checking = self.balance_checking
+      balance_saving = self.balance_saving
+    
+      with open("bank_data.csv", mode='a', newline='') as file:
+            writer = csv.writer(file)
+            writer.writerow([account_id, first_name, last_name, password,balance_checking,balance_saving])
 
+if __name__ == "__main__":
+     bank = BankAcount()
+     bank.add_new_customer()
