@@ -55,5 +55,13 @@ class BankAcount():
 
 if __name__ == "__main__":
      bank = BankAcount()
-     #bank.add_new_customer()
-     bank.log_in()
+     print("Wellcome, what would like to do? ")
+     while True:
+         costumer_action = input("choose an action: add, login, exit: ")
+         if costumer_action == "add":
+             bank.add_new_customer()
+         elif costumer_action == "login":
+             bank.log_in()
+         elif costumer_action == "exit":
+             exit()
+    
