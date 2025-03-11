@@ -79,6 +79,7 @@ class Login(NewCoustumer):
         for i, row in enumerate(data):
             if row and row[0] == self.account_id:
                 checking_balance = float(row[4]) 
+                savings_balance = float(row[5])
 
                 account = input("Choose the account you want to withdraw from (checking or saving): ").strip().lower()
                
@@ -122,10 +123,60 @@ class Login(NewCoustumer):
         print("Invalid input. Please enter a valid number")
         return False
     
-     
 
-   
-     
+
+ def deposit(self):
+    if not self.account_id:
+        print("Please log in first before deposite")
+        return False
+
+    try:
+        with open("bank_data.csv", 'r', newline='') as file:
+            reader = csv.reader(file)
+            data = list(reader) 
+
+        for i, row in enumerate(data):
+            if row and row[0] == self.account_id:
+                checking_balance = float(row[4])
+                savings_balance = float(row[5]) 
+
+                account = input("Choose the account you want to deposit from (checking or saving): ").strip().lower()
+                amount = float(input("Enter amount to be deposit: "))
+                
+                
+                if amount <= 0:
+                    print(" amount must be greater than 0")
+                    return False
+
+                if account == "checking":
+                    checking_balance = float(row[4])  
+                    checking_balance += amount
+                    self.balance_checking = checking_balance
+                    data[i][4] = str(checking_balance)  
+                    print(f"your new chicking balance is {checking_balance}")
+
+                elif account == "saving":
+                    savings_balance = float(row[5]) 
+                    savings_balance += amount  
+                    self.balance_saving = savings_balance
+                    data[i][5] = str(savings_balance) 
+                    print(f"your new savings balance is: {savings_balance}")
+
+                else:
+                    print("Invalid input. Please enter 'checking' or 'saving'")
+                    return False
+
+       
+        with open("bank_data.csv", "w", newline='') as file:
+            writer = csv.writer(file)
+            writer.writerows(data)
+
+        return True 
+
+    except ValueError:
+        print("Invalid input. Please enter a valid number")
+        return False
+ 
 
 
 if __name__ == "__main__":
@@ -139,9 +190,11 @@ if __name__ == "__main__":
          elif costumer_action == "login":
              if costumer_login.log_in():
                  while True:
-                     nex_action = input("choose an action: withdraw - logout ").strip()
+                     nex_action = input("choose an action: withdraw - deposit - logout: ").strip()
                      if nex_action =="withdraw":
                         costumer_login.withdraw()
+                     elif nex_action =="deposit":
+                         costumer_login.deposit()
                      elif nex_action == "logout":
                          break
                      else:
