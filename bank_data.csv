@@ -1,8 +1,9 @@
 account_id,first_name,last_name,password,balance_checking,balance_saving
-10001,suresh,sigera,juagw362,1000,10000
-10002,james,taylor,idh36%@#FGd,10000,10000
+10001,suresh,sigera,juagw362,990.0,9990.0
+10002,james,taylor,idh36%@#FGd,10000,9990.0
 10003,melvin,gordon,uYWE732g4ga1,2000,20000
 10004,stacey,abrams,DEU8_qw3y72$,2000,20000
 10005,jake,paul,d^dg23g@,100000,100000
 10006,Aisha ,Bajandouh,Aisha123,0,0
 10007,farah,bajandouh,farah123,0.0,0.0
+10008,Jana,Bajandouh,Jana123,0.0,0.0
