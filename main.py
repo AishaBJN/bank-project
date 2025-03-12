@@ -34,7 +34,8 @@ class NewCoustumer():
       with open("bank_data.csv", mode='a', newline='') as file:
             writer = csv.writer(file)
             writer.writerow([account_id, first_name, last_name, password,balance_checking,balance_saving])
-
+            return True
+      
 class Login(NewCoustumer):
  def __init__(self, balance_checking=0, balance_saving=0):
         super().__init__(balance_checking, balance_saving)
@@ -193,6 +194,7 @@ class Login(NewCoustumer):
             if row and row[0] == self.account_id:
                 checking_balance = float(row[4])
                 savings_balance = float(row[5]) 
+                
                 transfer_from = input("Choose the account you want to transfer from (checking or saving): ").strip().lower()
                 amount = float(input("Enter amount to be transfer: "))
                 if amount <= 0:
@@ -241,6 +243,76 @@ class Login(NewCoustumer):
  
 
 
+ def transfer_to_costumer(self):
+  if not self.account_id:
+      print("Please log in first before you transfer")
+      return False
+      
+  transfer_to = input("enter ID number of the account you want to transfer to:  ").strip()
+  if transfer_to == self.account_id:
+        print("cannot transfer to yourself")
+        return False
+
+  try:
+        with open("bank_data.csv", 'r', newline='') as file:
+            reader = csv.reader(file)
+            data = list(reader) 
+            
+            user_1 = None  
+            user_2 = None
+        
+        for i, row in enumerate(data):
+            if row and row[0] == self.account_id:
+               user_1 = i 
+            if row and row[0] == transfer_to:
+                user_2 = i
+
+                user1_checking = float(data[user_1][4])
+                user1_saving = float(data[user_1][5])
+                user2_checking = float(data[user_2][4])
+           
+
+                transfer_from = input("Choose which balance you want transfer from 'checking' or 'saving': ").strip().lower()
+                amount = float(input("enter amount you eant to transfer: "))
+                if amount <= 0:
+                  print(" amount must be greater than 0")
+                  return False
+        
+                if transfer_from == "checking":
+                   if user1_checking >= amount:
+                      user1_checking -= amount
+                      user2_checking += amount
+                    
+                      data[user_1][4] = str(user1_checking)  
+                      data[user_2][4] = str(user2_checking)
+                      print(f"your new  balance is checking: {user1_checking} ")
+                   else:
+                      print("checking balance is less than amount")
+
+                elif transfer_from == "saving":
+                    if user1_saving >= amount:
+                        user1_saving -= amount
+                        user2_checking += amount
+                    
+                        data[user_1][5] = str(user1_saving)  
+                        data[user_2][4] = str(user2_checking)
+                        print(f"your new  balance is saving: {user1_saving} ")
+                    else:
+                        print("saving balance is less than amount")
+
+        with open("bank_data.csv", "w", newline='') as file:
+                writer = csv.writer(file)
+                writer.writerows(data)
+                return True  
+
+
+  except ValueError:
+      print("Invalid input. Please enter a valid number")
+      return False 
+ 
+    
+
+
 if __name__ == "__main__":
      add_costumer = NewCoustumer()
      costumer_login = Login()
@@ -258,7 +330,17 @@ if __name__ == "__main__":
                      elif nex_action =="deposit":
                          costumer_login.deposit()
                      elif nex_action == "transfer":
-                         costumer_login.transfer()
+                         while True:
+                             next_action = int(input("choose number: 1-transfer beteewn your account 2-transfer to another costumer 3-back to menue: "))
+                             if next_action == 1:
+                                 costumer_login.transfer()
+                             elif next_action == 2:
+                                 costumer_login.transfer_to_costumer()
+                             elif next_action == 3:
+                                 break
+                             else: 
+                                 print("please choose number")
+                         
                      elif nex_action == "logout":
                          break
                      else:
@@ -266,4 +348,4 @@ if __name__ == "__main__":
          
          elif costumer_action == "exit":
              exit()
-    
+
