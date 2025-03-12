@@ -8,7 +8,7 @@ class NewCoustumer():
      if not os.path.exists("bank_data.csv") or os.stat("bank_data.csv").st_size == 0:
             with open("bank_data.csv", "w", newline="")as file:
                 writer = csv.writer(file)
-                writer.writerow(["account_id","first_name","last_name","password","balance_checking","balance_saving"])  
+                writer.writerow(["account_id","first_name","last_name","password","balance_checking","balance_saving","overdraft","active"])  
 
  def generate_account_id(self):
         try: 
@@ -30,10 +30,12 @@ class NewCoustumer():
       password = input("Enter password: ") 
       balance_checking = self.balance_checking
       balance_saving = self.balance_saving
+      overdraft = 2
+      active = "TRUE"
     
       with open("bank_data.csv", mode='a', newline='') as file:
             writer = csv.writer(file)
-            writer.writerow([account_id, first_name, last_name, password,balance_checking,balance_saving])
+            writer.writerow([account_id, first_name, last_name, password,balance_checking,balance_saving,overdraft, active])
             return True
       
 class Login(NewCoustumer):
@@ -43,6 +45,8 @@ class Login(NewCoustumer):
         self.password = None
         self.balance_checking = 0.0  
         self.balance_saving = 0.0
+        self.overdraft = 2
+        self.active = "TRUE"
  def log_in(self):
        
         account_id = input("please enter your id: ").strip()
@@ -59,6 +63,8 @@ class Login(NewCoustumer):
                      self.password = password
                      self.balance_checking = float(row[4])
                      self.balance_saving = float(row[5])
+                     self.overdraft = int(row[6])
+                     self.active = row[7]
                      print(f"your balance is: checking {self.balance_checking}  saving {self.balance_saving}")
                      return True
              
@@ -81,6 +87,12 @@ class Login(NewCoustumer):
             if row and row[0] == self.account_id:
                 checking_balance = float(row[4]) 
                 savings_balance = float(row[5])
+                overdraft = int(row[6])
+                active = row[7]
+
+                if active == "FALSE":
+                    print("your account is no active please refill the checking to activait it")
+                    return False
 
                 account = input("Choose the account you want to withdraw from (checking or saving): ").strip().lower()
                
@@ -89,13 +101,28 @@ class Login(NewCoustumer):
                      amount = float(input("Enter amount to be withdrawn: "))
                      if checking_balance >= amount:
                         checking_balance -= amount
-                        self.balance_checking = checking_balance 
-                        data[i][4] = str(checking_balance) 
-
-                        print(f"your new chicking balance is {checking_balance}")
+                         
+                     elif overdraft > 0:
+                        if amount <=100 :
+                            checking_balance -= (amount + 35)
+                            overdraft -= 1
+                            print(f"your overdraft left {overdraft} and 35$ fee added ")
+                        else:
+                          print("you cant withdraw more than 99")
                      else:
-                        print("your balace is less than your amount")
-                        return False
+                        print("your overdraft is 0 ")
+                     if overdraft == 0:
+                        active = "FALSE"
+                        print("your account is not active")
+
+                     self.balance_checking = checking_balance 
+                     data[i][4] = str(checking_balance)
+                     data[i][6] = str(overdraft)
+                     data[i][7] = active
+                     print(f"your new chicking balance is {checking_balance}")
+                     
+                       
+                        
 
                 elif account == "saving":
                     amount = float(input("Enter amount to be withdrawn: "))
@@ -166,8 +193,14 @@ class Login(NewCoustumer):
                 else:
                     print("Invalid input. Please enter 'checking' or 'saving'")
                     return False
+                if self.balance_checking >= 0:
+                    if self.overdraft == 0:
+                        self.overdraft = 2
+                        self.active = "TRUE"
+                data[i][6] = self.overdraft
+                data[i][7] = self.active
 
-       
+                            
         with open("bank_data.csv", "w", newline='') as file:
             writer = csv.writer(file)
             writer.writerows(data)

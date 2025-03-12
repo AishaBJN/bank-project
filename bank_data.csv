@@ -1,9 +1,9 @@
-account_id,first_name,last_name,password,balance_checking,balance_saving
-10001,suresh,sigera,juagw362,990.0,9990.0
-10002,james,taylor,idh36%@#FGd,10000,9990.0
-10003,melvin,gordon,uYWE732g4ga1,2000,20000
-10004,stacey,abrams,DEU8_qw3y72$,2000,20000
-10005,jake,paul,d^dg23g@,100000,100000
-10006,Aisha ,Bajandouh,Aisha123,1000.0,1800.0
-10007,farah,bajandouh,farah123,2100.0,2000.0
-10008,Jana,Bajandouh,Jana123,100.0,0.0
+account_id,first_name,last_name,password,balance_checking,balance_saving,overdraft,active
+10001,suresh,sigera,juagw362,990,9990,2,TRUE
+10002,james,taylor,idh36%@#FGd,10000,9990,2,TRUE
+10003,melvin,gordon,uYWE732g4ga1,2000,20000,2,TRUE
+10004,stacey,abrams,DEU8_qw3y72$,2000,20000,2,TRUE
+10005,jake,paul,d^dg23g@,100000,100000,2,TRUE
+10006,Aisha ,Bajandouh,Aisha123,890.0,1840.0,2,TRUE
+10007,farah,bajandouh,farah123,2150.0,2000,2,TRUE
+10008,Jana,Bajandouh,Jana123,742.0,0,2,TRUE
